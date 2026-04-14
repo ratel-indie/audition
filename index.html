@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RATEL K-Indie Audition — 공모전 상세 요강</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@400;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+  :root {
+    --bg: #0c0c10;
+    --bg2: #13131a;
+    --bg3: #1a1a24;
+    --border: rgba(255,255,255,0.07);
+    --border2: rgba(255,255,255,0.12);
+    --text: #e8e8f0;
+    --text2: #9090a8;
+    --text3: #5c5c72;
+    --accent: #7c6af7;
+    --accent2: #a594ff;
+    --accent-dim: rgba(124,106,247,0.12);
+    --accent-dim2: rgba(124,106,247,0.06);
+    --gold: #c9a84c;
+    --gold-dim: rgba(201,168,76,0.12);
+    --teal: #3db89a;
+    --teal-dim: rgba(61,184,154,0.10);
+    --red: #e05c5c;
+    --red-dim: rgba(224,92,92,0.10);
+    --warn: #d4884a;
+    --warn-dim: rgba(212,136,74,0.10);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 15px;
+    line-height: 1.8;
+    min-height: 100vh;
+  }
+
+  /* ── 상단 헤더 ── */
+  .doc-header {
+    border-bottom: 1px solid var(--border2);
+    background: var(--bg2);
+    padding: 48px 0 36px;
+  }
+  .doc-header-inner {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+  .doc-brand {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--accent2);
+    margin-bottom: 16px;
+    text-transform: uppercase;
+  }
+  .doc-title {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.4;
+    margin-bottom: 12px;
+  }
+  .doc-subtitle {
+    font-size: 14px;
+    color: var(--text2);
+    margin-bottom: 24px;
+    line-height: 1.7;
+  }
+  .doc-meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .doc-meta-chip {
+    font-size: 12px;
+    padding: 4px 12px;
+    border-radius: 4px;
+    border: 1px solid var(--border2);
+    color: var(--text2);
+    background: var(--bg3);
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .doc-meta-chip.accent { border-color: var(--accent); color: var(--accent2); background: var(--accent-dim); }
+
+  /* ── 레이아웃 ── */
+  .doc-body {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 32px 80px;
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 0 48px;
+    align-items: start;
+  }
+
+  /* ── 사이드 목차 ── */
+  .toc {
+    position: sticky;
+    top: 32px;
+    padding: 32px 0;
+  }
+  .toc-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text3);
+    margin-bottom: 16px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .toc-item {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    padding: 6px 10px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-size: 12px;
+    color: var(--text3);
+    transition: color 0.15s, background 0.15s;
+    line-height: 1.4;
+  }
+  .toc-item:hover { color: var(--text); background: var(--bg3); }
+  .toc-item.active { color: var(--accent2); }
+  .toc-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--text3);
+    min-width: 20px;
+    flex-shrink: 0;
+  }
+
+  /* ── 콘텐츠 ── */
+  .doc-content { padding: 32px 0 0; }
+
+  /* 챕터 */
+  .chapter {
+    margin-bottom: 56px;
+    padding-bottom: 56px;
+    border-bottom: 1px solid var(--border);
+  }
+  .chapter:last-child { border-bottom: none; }
+
+  .chapter-header {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border2);
+  }
+  .chapter-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    flex-shrink: 0;
+  }
+  .chapter-title {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  /* 조항 */
+  .article {
+    margin-bottom: 28px;
+  }
+  .article-title {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+  .article-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--accent2);
+    flex-shrink: 0;
+  }
+
+  /* 항목 리스트 */
+  .clause-list {
+    list-style: none;
+    padding: 0;
+  }
+  .clause-list li {
+    position: relative;
+    padding: 6px 0 6px 20px;
+    font-size: 14px;
+    color: var(--text2);
+    line-height: 1.75;
+    border-bottom: 1px solid rgba(255,255,255,0.03);
+  }
+  .clause-list li:last-child { border-bottom: none; }
+  .clause-list li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--text3);
+    font-size: 12px;
+  }
+  .clause-list.disc li::before { content: '•'; color: var(--accent); }
+  .clause-list.num { counter-reset: clause; }
+  .clause-list.num li::before {
+    counter-increment: clause;
+    content: counter(clause) '.';
+    color: var(--accent2);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+  }
+
+  /* 중첩 리스트 */
+  .sub-list {
+    list-style: none;
+    padding: 6px 0 0 16px;
+  }
+  .sub-list li {
+    position: relative;
+    padding: 3px 0 3px 16px;
+    font-size: 13px;
+    color: var(--text3);
+    line-height: 1.7;
+  }
+  .sub-list li::before {
+    content: '·';
+    position: absolute;
+    left: 0;
+    color: var(--text3);
+  }
+
+  /* 인포박스들 */
+  .info-box {
+    border-radius: 6px;
+    padding: 14px 18px;
+    margin: 16px 0;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+  .info-box.legal {
+    background: var(--accent-dim);
+    border: 1px solid rgba(124,106,247,0.25);
+    color: var(--accent2);
+  }
+  .info-box.warn {
+    background: var(--warn-dim);
+    border: 1px solid rgba(212,136,74,0.25);
+    color: var(--warn);
+  }
+  .info-box.positive {
+    background: var(--teal-dim);
+    border: 1px solid rgba(61,184,154,0.25);
+    color: var(--teal);
+  }
+  .info-box.danger {
+    background: var(--red-dim);
+    border: 1px solid rgba(224,92,92,0.25);
+    color: var(--red);
+  }
+  .info-box strong {
+    display: block;
+    font-weight: 500;
+    margin-bottom: 4px;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* 상금 테이블 */
+  .prize-wrap {
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--border2);
+    margin: 16px 0;
+  }
+  .prize-wrap-header {
+    background: var(--bg3);
+    padding: 10px 16px;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--accent2);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-family: 'JetBrains Mono', monospace;
+    border-bottom: 1px solid var(--border2);
+  }
+  table.prize-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  table.prize-table th {
+    background: var(--bg3);
+    padding: 10px 14px;
+    text-align: left;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text3);
+    letter-spacing: 0.05em;
+    border-bottom: 1px solid var(--border);
+  }
+  table.prize-table td {
+    padding: 11px 14px;
+    color: var(--text2);
+    border-bottom: 1px solid rgba(255,255,255,0.03);
+    line-height: 1.5;
+    vertical-align: top;
+  }
+  table.prize-table tr:last-child td { border-bottom: none; }
+  table.prize-table tr:hover td { background: rgba(255,255,255,0.02); }
+  table.prize-table td.step {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+  table.prize-table td.amount {
+    font-weight: 500;
+    color: var(--gold);
+    white-space: nowrap;
+  }
+  table.prize-table td.cumul {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--text3);
+    white-space: nowrap;
+  }
+  .kpi-chip {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--teal);
+    background: var(--teal-dim);
+    border: 1px solid rgba(61,184,154,0.2);
+    border-radius: 3px;
+    padding: 2px 6px;
+    margin-top: 4px;
+  }
+
+  /* 심사 단계 */
+  .step-flow {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin: 16px 0;
+  }
+  .step-item {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    position: relative;
+  }
+  .step-item + .step-item::before {
+    content: '';
+    position: absolute;
+    left: 15px;
+    top: -16px;
+    width: 1px;
+    height: 16px;
+    background: var(--border2);
+  }
+  .step-badge {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid var(--border2);
+    background: var(--bg3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--accent2);
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .step-badge.user { border-color: rgba(61,184,154,0.4); color: var(--teal); background: var(--teal-dim); }
+  .step-body {
+    flex: 1;
+    padding-bottom: 20px;
+  }
+  .step-title {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+  .step-desc {
+    font-size: 13px;
+    color: var(--text2);
+    line-height: 1.7;
+  }
+  .step-tag {
+    display: inline-block;
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 3px;
+    margin-bottom: 6px;
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.05em;
+  }
+  .step-tag.internal { background: var(--accent-dim); color: var(--accent2); border: 1px solid rgba(124,106,247,0.3); }
+  .step-tag.public { background: var(--teal-dim); color: var(--teal); border: 1px solid rgba(61,184,154,0.3); }
+
+  /* 배지들 */
+  .badge-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+  .badge {
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 3px;
+    font-weight: 500;
+  }
+  .badge.ok { background: var(--teal-dim); color: var(--teal); border: 1px solid rgba(61,184,154,0.2); }
+  .badge.no { background: var(--red-dim); color: var(--red); border: 1px solid rgba(224,92,92,0.2); }
+
+  /* 구분선 */
+  .divider { height: 1px; background: var(--border); margin: 20px 0; }
+
+  /* 개인정보 테이블 */
+  table.pp-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    border-radius: 6px;
+    overflow: hidden;
+    border: 1px solid var(--border2);
+    margin: 12px 0;
+  }
+  table.pp-table th {
+    background: var(--bg3);
+    padding: 10px 14px;
+    text-align: left;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text2);
+    width: 140px;
+    border-bottom: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+    vertical-align: top;
+  }
+  table.pp-table td {
+    padding: 10px 14px;
+    color: var(--text2);
+    font-size: 13px;
+    line-height: 1.7;
+    border-bottom: 1px solid rgba(255,255,255,0.03);
+  }
+  table.pp-table tr:last-child th,
+  table.pp-table tr:last-child td { border-bottom: none; }
+
+  /* 하단 서명란 */
+  .doc-footer {
+    border-top: 1px solid var(--border2);
+    padding: 32px 0 0;
+    margin-top: 16px;
+  }
+  .doc-footer-text {
+    font-size: 12px;
+    color: var(--text3);
+    line-height: 1.8;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* 반응형 */
+  @media (max-width: 700px) {
+    .doc-body { grid-template-columns: 1fr; }
+    .toc { display: none; }
+    .doc-header-inner, .doc-body { padding-left: 20px; padding-right: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── 헤더 ── -->
+<header class="doc-header">
+  <div class="doc-header-inner">
+    <div class="doc-brand">RATEL × Com2uS Holdings — Official Document</div>
+    <h1 class="doc-title">RATEL K-Indie Audition<br>공모전 상세 요강 및 운영 규정</h1>
+    <p class="doc-subtitle">
+      본 문서는 RATEL K-Indie Audition의 공식 운영 규정으로, 참가자와 주최 측 간의 권리·의무를 규정합니다.<br>
+      접수 전 반드시 전문을 숙지하시기 바라며, 접수 완료 시 본 요강의 모든 조항에 동의한 것으로 간주합니다.
+    </p>
+
+  </div>
+</header>
+
+<!-- ── 바디 ── -->
+<div class="doc-body">
+
+  <!-- 목차 -->
+  <nav class="toc">
+    <div class="toc-label">목차</div>
+    <a href="#ch1" class="toc-item"><span class="toc-num">01</span>공모전 개요</a>
+    <a href="#ch2" class="toc-item"><span class="toc-num">02</span>지원 자격</a>
+    <a href="#ch3" class="toc-item"><span class="toc-num">03</span>게임 자격 요건</a>
+    <a href="#ch4" class="toc-item"><span class="toc-num">04</span>접수 방법 및 제출 자료</a>
+    <a href="#ch5" class="toc-item"><span class="toc-num">05</span>심사 절차 및 기준</a>
+    <a href="#ch6" class="toc-item"><span class="toc-num">06</span>오디션 우승상금</a>
+    <a href="#ch7" class="toc-item"><span class="toc-num">07</span>Publishing Prize (MG)</a>
+    <a href="#ch8" class="toc-item"><span class="toc-num">08</span>Special Prize (인센티브)</a>
+    <a href="#ch9" class="toc-item"><span class="toc-num">09</span>주의 사항 및 운영 규정</a>
+    <a href="#ch10" class="toc-item"><span class="toc-num">10</span>지식재산권</a>
+    <a href="#ch11" class="toc-item"><span class="toc-num">11</span>개인정보 처리 방침</a>
+    <a href="#ch12" class="toc-item"><span class="toc-num">12</span>문의 및 고지</a>
+  </nav>
+
+  <!-- 본문 -->
+  <main class="doc-content">
+
+    <!-- ── 제1장 ── -->
+    <section class="chapter" id="ch1">
+      <div class="chapter-header">
+        <span class="chapter-num">CHAPTER 01</span>
+        <h2 class="chapter-title">공모전 개요</h2>
+      </div>
+
+      <div class="article">
+        <div class="article-title"><span class="article-num">제1조</span>주최 및 운영</div>
+        <ul class="clause-list">
+          <li><strong style="color:var(--text);font-weight:500;">주최:</strong> 컴투스홀딩스 주식회사 (이하 "주최 측" 또는 "컴투스홀딩스")</li>
+          <li><strong style="color:var(--text);font-weight:500;">브랜드명:</strong> RATEL</li>
+          <li><strong style="color:var(--text);font-weight:500;">공식 채널:</strong> [공식 웹사이트 URL] / [SNS 채널 링크]</li>
+        </ul>
+      </div>
+
+      <div class="article">
+        <div class="article-title"><span class="article-num">제2조</span>공모전 일정</div>
+        <ul class="clause-list">
+          <li><strong style="color:var(--text);font-weight:500;">공고일:</strong> 2026년 x월 x일</li>
+          <li><strong style="color:var(--text);font-weight:500;">1차 접수 기간:</strong> 2026년 x월 x일(x요일) 00:00 ~ 2026년 x월 x일(x요일) 23:59 (KST 기준)</li>
+          <li><strong style="color:var(--text);font-weight:500;">1차 심사 결과 발표:</strong> 2026년 x월 x일 (개별 이메일 통보)</li>
+          <li><strong style="color:var(--text);font-weight:500;">2차 접수 (데모 빌드):</strong> 1차 합격자에 한해 개별 안내</li>
+          <li><strong style="color:var(--text);font-weight:500;">오디션 본선 일정:</strong> 일정 및 장소 추후 개별 공지</li>
+        </ul>
+        <div class="info-box warn">
+          <strong>일정 변경 고지</strong>
+          주최 측의 사정으로 일정이 변경될 경우, 공식 웹사이트 및 공식 채널을 통해 사전 공지합니다. 변경된 일정은 본 요강에 우선하여 적용됩니다.
+        </div>
+      </div>
+
+      <div class="article">
+        <div class="article-title"><span class="article-num">제3조</span>선정 규모 및 총 지원 규모</div>
+        <ul class="clause-list num">
+          <li>최대 선정 팀 수: 10팀 (FCFS — First Come, First Served, 퍼블리싱 계약 체결 선착순)</li>
+          <li>총 지원 규모: 최대 100억 원 규모 (Publishing Prize MG + Special Prize 성과 인센티브 합산 기준, 모든 팀이 모든 조건 달성 시의 이론적 최대치)</li>
+          <li>총 지원 규모는 모든 선정팀이 계약 이후 전 마일스톤 및 성과 조건을 달성했을 경우의 최대치이며, 실제 지급액은 달성한 조건에 따라 상이합니다.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ── 제2장 ── -->
+    <section class="chapter" id="ch2">
+      <div class="chapter-header">
+        <span class="chapter-num">CHAPTER 02</span>
+        <h2 class="chapter-title">지원 자격</h2>
+      </div>
+
+      <div class="article">
+        <div class="article-title"><span class="article-num">제4조</span>지원 가능 대상</div>
+        <ul class="clause-list num">
+          <li>만 18세 이상의 개인, 팀, 기업이면 누구나 지원 가능합니다.</li>
+          <li>국내외 거주 여부 및 국적은 제한하지 않습니다.</li>
+          <li>법인, 개인사업자, 비법인 팀 모두 지원 가능하며, 퍼블리싱 계약 체결 시 계약 주체는 법적 대표자 또는 사업자 등록상 대표로 합니다.</li>
+          <li>동일 팀(개발자)이 서로 다른 복수의 작품으로 지원하는 것이 가능하며, 각 작품은 별도의 신청서로 접수해야 합니다.</li>
+        </ul>
+      </div>
+
+      <div class="article">
+        <div class="article-title"><span class="article-num">제5조</span>지원 불가 대상</div>
+        <div class="info-box danger">
+          <strong>다음에 해당하는 경우 지원이 제한됩니다</strong>
+          해당 여부가 사후에 발각될 경우 선정 취소 및 기지급된 금액의 반환을 청구할 수 있습니다.
+        </div>
+        <ul class="clause-list num">
+          <li>만 18세 미만인 자 (단, 만 18세 이상의 팀원이 대표자인 경우 팀 내 미성년자 포함 가능 여부는 별도 문의)</li>
+          <li>컴투스홀딩스 및 계열사(컴투스, RATEL 포함) 현직 임직원 및 그 직계가족</li>
+          <li>지원 신청 시점 기준으로 해당 게임에 대해 타 퍼블리셔와 퍼블리싱 또는 투자 계약을 체결한 상태인 자</li>
+          <li>본 공모전 심사에 관여하는 내부 심사위원 및 관계 기관 관계자</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ── 제3장 ── -->
+    <section class="chapter" id="ch3">
+      <div class="chapter-header">
+        <span class="chapter-num">CHAPTER 03</span>
+        <h2 class="chapter-title">게임 자격 요건</h2>
+      </div>
+
+      <div class="article">
+        <div class="article-title"><span class="article-num">제6조</span>지원 가능한 게임</div>
+        <ul class="clause-list num">
+          <li>플랫폼 및 장르 제한 없이 모든 게임이 지원 가능합니다.
+            <div class="badge-row">
+              <span class="badge ok">모바일 (iOS / Android)</span>
+              <span class="badge ok">PC (Windows / Mac)</span>
+              <span class="badge ok">콘솔</span>
+              <span class="badge ok">HTML5 / 웹게임</span>
+            </div>
+          </li>
+          <li>접수 마감일 기준으로 어떠한 플랫폼(앱스토어, 구글 플레이, 스팀, 콘솔 마켓 등)에서도 정식 상용화(유료 또는 무료 출시)된 이력이 없는 작품</li>
+          <li>개인 또는 법인이 타 퍼블리셔·투자자와 퍼블리싱 또는 투자 계약을 체결하지 않은 작품</li>
+          <li>타인의 지식재산권(저작권, 상표권, 특허권 등)을 침해하지 않는 독창적인 디자인 및 콘텐츠로 구성된 작품</li>
+          <li>1차 접수 시 게임 플레이 영상 제출이 가능한 작품 (개발 중인 작품 지원 가능)</li>
+          <li>2차 접수 시 게임 데모 빌드 제출이 가능한 작품</li>
+        </ul>
+        <div class="info-box positive">
+          <strong>스팀 위시리스트 / 사전 예약 관련</strong>
+          스팀 위시리스트 등록, 사전 예약(무료), 클로즈드 베타 테스트(CBT) 진행 이력은 출시로 간주하지 않으며 지원 가능합니다. 단, 과금이 발생하는 얼리 억세스, 앞서 해보기 등 실제 결제가 수반되는 출시는 지원이 불가합니다.
+        </div>
+      </div>
+
+      <div class="article">
+        <div class="article-title"><span class="article-num">제7조</span>지원 불가 게임</div>
+        <ul class="clause-list num">
+          <li>보드게임, 테이블탑 RPG 등 디지털 게임이 아닌 형태의 작품</li>
+          <li>사행성 요소(도박, 베팅, 랜덤박스 핵심 메커니즘)가 주된 콘텐츠인 게임</li>
+          <li>성인용(19세 이용가) 게임 또는 성인 콘텐츠를 포함하는 게임</li>
+          <li>타인의 저작물·상표·캐릭터·IP를 무단으로 사용한 게임</li>
+          <li>과도한 폭력성, 혐오 표현, 반사회적 콘텐츠를 포함하여 심의 기준에 어긋나는 게임</li>
+          <li>이미 어떤 플랫폼에서든 정식 출시된 게임 (얼리 억세스, 앞서 해보기 포함)</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ── 제4장 ── -->
+    <section class="chapter" id="ch4">
+      <div class="chapter-header">
+        <span class="chapter-num">CHAPTER 04</span>
+        <h2 class="chapter-title">접수 방법 및 제출 자료</h2>
+      </div>
+
+      <div class="article">
+        <div class="article-title"><span class="article-num">제8조</span>접수 방법</div>
+        <ul class="clause-list num">
+          <li>접수는 온라인 신청 폼([링크 추후 공개])을 통해서만 가능하며, 이메일·우편 등 기타 방법으로의 접수는 인정하지 않습니다.</li>
+          <li>접수 기간 내 최종 제출(Submit)을 완료한 건에 한해 유효한 접수로 인정됩니다.</li>
+          <li>접수 마감일 이후에는 어떠한 사유로도 자료 추가, 수정, 철회가 불가합니다.</li>
+          <li>동일 작품으로 동일인이 중복 접수할 경우 최종 접수 건을 유효한 것으로 인정합니다.</li>
+        </ul>
+      </div>
+
+      <div class="article">
+        <div class="article-title"><span class="article-num">제9조</span>1차 접수 제출 자료</div>
+        <ul class="clause-list num">
+          <li><strong style="color:var(--text);font-weight:500;">참가 신청서(설문):</strong> 온라인 폼에서 직접 작성. 팀 정보, 게임 개요, 지원 동기, 개발 현황 포함.</li>
+          <li><strong style="color:var(--text);font-weight:500;">게임 소개서:</strong> PDF 또는 PPT 형식. 분량 제한 없음. 게임 컨셉과 핵심 메커니즘을 확인할 수 있는 수준이면 충분하며, 타겟 유저, 플랫폼, 개발 로드맵, 팀 구성, 수익 모델(안)을 포함하면 심사에 도움이 됩니다.</li>
+          <li><strong style="color:var(--text);font-weight:500;">게임 플레이 영상:</strong> YouTube 링크 또는 파일 다운로드 링크로만 제출. 실제 플레이 화면을 포함해야 하며, 콘셉트 영상·트레일러만으로는 인정되지 않습니다.</li>
+        </ul>
+        <div class="info-box warn">
+          <strong>링크 유효 기간 안내</strong>
+          링크 제출 시 접수 마감일로부터 최종 선정 발표 이후 30일까지 접근 가능 상태를 유지해야 합니다. 링크 만료 또는 비공개 전환으로 인한 심사 불이익은 지원자 책임입니다.
+        </div>
+      </div>
+
+      <div class="article">
+        <div class="article-title"><span class="article-num">제10조</span>2차 접수 제출 자료 (1차 합격자 한정)</div>
+        <ul class="clause-list num">
+          <li>1차 합격자에 한해 개별 이메일로 2차 접수 안내가 발송됩니다.</li>
+          <li><strong style="color:var(--text);font-weight:500;">데모 빌드:</strong> 실행 가능한 게임 빌드. 플랫폼별 형식(APK, PC 설치파일, 웹 링크 등)은 개별 안내 시 명시됩니다.</li>
+          <li>2차 접수 기한 내 데모 빌드를 제출하지 않을 경우 자동 탈락 처리됩니다.</li>
+          <li>제출된 데모 빌드는 오디션 본선에서 일반 유저에게 공개될 수 있습니다. 오디션 참가자는 이에 동의한 것으로 간주합니다.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ── 제5장 ── -->
+    <section class="chapter" id="ch5">
+      <div class="chapter-header">
+        <span class="chapter-num">CHAPTER 05</span>
+        <h2 class="chapter-title">심사 절차 및 기준</h2>
+      </div>
+
+      <div class="article">
+        <div class="article-title"><span class="article-num">제11조</span>심사 절차 개요</div>
+        <div class="step-flow">
+          <div class="step-item">
+            <div class="step-badge">01</div>
+            <div class="step-body">
+              <div class="step-tag internal">컴투스 내부 심사위원</div>
+              <div class="step-title">1차 서류 심사</div>
+              <div class="step-desc">참가 신청서, 게임 소개서, 플레이 영상을 기반으로 서류 심사 진행. 결과는 개별 이메일 통보.</div>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-badge">02</div>
+            <div class="step-body">
+              <div class="step-tag internal">컴투스 내부 심사위원</div>
+              <div class="step-title">2차 빌드 심사</div>
+              <div class="step-desc">1차 합격팀의 데모 빌드를 직접 플레이하여 평가. 결과는 개별 이메일 통보.</div>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-badge user">03</div>
+            <div class="step-body">
+              <div class="step-tag public">일반 유저 투표</div>
+              <div class="step-title">오디션 본선 — 유저 선발</div>
+              <div class="step-desc">2차 합격팀이 오디션 본선에 참가하여 일반 유저(대중)에게 게임을 직접 선보이고 투표를 통해 최종 선정. 투표 방식(온라인/현장/혼합) 및 본선 진출 팀 수는 추후 공지.</div>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-badge user">04</div>
+            <div class="step-body">
+              <div class="step-tag public">최종 선정</div>
+              <div class="step-title">퍼블리싱 계약 체결</div>
+              <div class="step-desc">오디션 결과 기반 최대 10팀 선정 (FCFS). 합격 통보 후 계약 체결 기한 내 미계약 시 선정 취소.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="article">
+        <div class="article-title"><span class="article-num">제12조</span>심사 기준</div>
+        <ul class="clause-list num">
+          <li><strong style="color:var(--text);font-weight:500;">1차 서류 심사 기준:</strong>
+            <ul class="sub-list">
+              <li>독창성 및 장르 차별성 — 양산형 게임과 구별되는 고유한 게임플레이 아이디어</li>
+              <li>글로벌 시장성 — 국내외 유저층 대상 흥행 가능성</li>
+              <li>팀 개발 역량 — 팀 구성, 개발 이력, 기술 스택</li>
+              <li>콘텐츠 완성도 — 현재 개발 수준 및 완성 가능성</li>
+              <li>수익 모델 가능성 — 지속 가능한 비즈니스 모델 여부</li>
+            </ul>
+          </li>
+          <li><strong style="color:var(--text);font-weight:500;">2차 빌드 심사 기준:</strong>
+            <ul class="sub-list">
+              <li>플레이어빌리티 및 핵심 재미 요소 구현 여부</li>
+              <li>기술적 완성도 및 안정성 (버그, 크래시 빈도)</li>
+              <li>UI/UX 수준 및 직관성</li>
+              <li>글로벌화(현지화) 가능성</li>
+              <li>1차 소개서 대비 실제 빌드 일치 여부</li>
+            </ul>
+          </li>
+          <li><strong style="color:var(--text);font-weight:500;">오디션 본선 유저 투표 기준:</strong> 일반 유저가 직접 게임을 체험 또는 시연 영상을 보고 투표. 세부 방식 및 채점 기준은 본선 안내 시 공개.</li>
+        </ul>
+      </div>
+
+      <div class="article">
+        <div class="article-title"><span class="article-num">제13조</span>심사 일반 원칙</div>
+        <ul class="clause-list num">
+          <li>심사 결과는 공식 발표 이전까지 외부에 공개하지 않는 것을 원칙으로 합니다.</li>
+          <li>심사 기준에 부합하는 작품이 없을 경우, 선정 팀 수가 계획보다 적거나 최대 0팀이 될 수 있습니다.</li>
+          <li>심사 위원의 구체적인 명단 및 평가 세부 내용은 공개하지 않습니다.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ── 제6장 (신규) ── -->
+    <section class="chapter" id="ch6">
+      <div class="chapter-header">
+        <span class="chapter-num">CHAPTER 06</span>
+        <h2 class="chapter-title">오디션 우승상금</h2>
+      </div>
+
+      <div class="info-box danger">
+        <strong>우승상금 수령 조건 — 반드시 숙지하시기 바랍니다</strong>
+        오디션 우승상금은 컴투스홀딩스와의 퍼블리싱 계약 체결을 전제로 지급됩니다. 우승팀이 퍼블리싱 계약을 체결하지 않을 경우 우승상금은 지급되지 않습니다.
+      </div>
+
+      <div class="article">
+        <div class="article-title"><span class="article-num">제14조</span>우승상금 지급 조건 및 규정</div>
+        <ul class="clause-list num">
+          <li>오디션 본선 유저 투표 결과 1위로 선정된 팀(이하 "우승팀")에게는 우승상금 1억 원이 지급됩니다.</li>
+          <li>우승상금은 퍼블리싱 계약금(MG)과 별개로 지급되는 독립적인 현금 상금입니다.</li>
+          <li><strong style="color:var(--text);font-weight:500;">우승상금은 우승팀이 컴투스홀딩스와 퍼블리싱 계약을 체결한 경우에 한해 지급됩니다.</strong> 우승팀이 계약 체결 기한 내에 퍼블리싱 계약을 체결하지 않거나 계약을 거부하는 경우, 우승상금 지급 대상에서 제외됩니다.</li>
+          <li>우승상금은 퍼블리싱 계약 체결 완료 확인 후 x영업일 이내에 지급됩니다.</li>
+          <li>우승상금 수령 이후 우승팀의 귀책 사유로 퍼블리싱 계약이 해지되는 경우, 우승상금 반환 여부는 퍼블리싱 계약서 규정에 따릅니다.</li>
+          <li>우승팀 외 오디션 본선 참가팀에 대한 별도 상금은 없으며, 2차 심사 통과 사실이 퍼블리싱 계약 협상의 기회로 이어질 수 있습니다.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ── 제7장 ── -->
+    <section class="chapter" id="ch7">
+      <div class="chapter-header">
+        <span class="chapter-num">CHAPTER 07</span>
+        <h2 class="chapter-title">Publishing Prize — 퍼블리싱 계약금 (MG)</h2>
+      </div>
+
+      <div class="info-box legal">
+        <strong>Publishing Prize의 법적 성격</strong>
+        Publishing Prize는 컴투스홀딩스와 퍼블리싱 계약 체결 이후 단계별 마일스톤 달성 시 지급되는 계약금(Minimum Guarantee, MG) 형태의 선급금입니다. 이는 퍼블리싱 계약상 개발사에게 보장되는 최소 보장금으로, 게임 서비스 개시 이후 발생하는 수익 분배(Revenue Share, RS) 금액에서 계약서에 정한 방식에 따라 단계적으로 공제됩니다. 구체적인 공제 방식, 공제 기산점, 수익 분배 비율(RS) 및 정산 주기는 개별 퍼블리싱 계약서에 별도로 규정됩니다.
+      </div>
+
+      <div class="article">
+        <div class="article-title"><span class="article-num">제15조</span>모바일 퍼블리싱 MG 지급 구조</div>
+        <div class="prize-wrap">
+          <div class="prize-wrap-header">Mobile Publishing — MG Milestones</div>
+          <table class="prize-table">
+            <thead>
+              <tr><th>단계</th><th>마일스톤 조건</th><th>지급액</th><th>누적 MG</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="step">STEP 1</td>
+                <td>퍼블리싱 계약 체결 완료</td>
+                <td class="amount">1,000만 원</td>
+                <td class="cumul">1,000만 원</td>
+              </tr>
+              <tr>
+                <td class="step">STEP 2</td>
+                <td>
+                  1차 외부 테스트 통과
+                  <div><span class="kpi-chip">CPI &lt; $2.5</span> <span class="kpi-chip">D+1 잔존율 &gt; 40%</span></div>
+                </td>
+                <td class="amount">2,000만 원</td>
+                <td class="cumul">3,000만 원</td>
+              </tr>
+              <tr>
+                <td class="step">STEP 3</td>
+                <td>
+                  2차 외부 테스트 통과
+                  <div><span class="kpi-chip">CPI &lt; $2.2</span> <span class="kpi-chip">D+3 잔존율 &gt; 30%</span></div>
+                </td>
+                <td class="amount">2,000만 원</td>
+                <td class="cumul">5,000만 원</td>
+              </tr>
+              <tr>
+                <td class="step">STEP 4</td>
+                <td>
+                  소프트 런칭 통과
+                  <div><span class="kpi-chip">D+7 ROAS &gt; 20%</span></div>
+                </td>
+                <td class="amount">2,000만 원</td>
+                <td class="cumul">7,000만 원</td>
+              </tr>
+              <tr>
+                <td class="step">STEP 5</td>
+                <td>글로벌 런칭 완료</td>
+                <td class="amount">3,000만 원</td>
+                <td class="cumul">1억 원</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="article">
+        <div class="article-title"><span class="article-num">제16조</span>PC/콘솔 퍼블리싱 MG 지급 구조</div>
+        <div class="prize-wrap">
+          <div class="prize-wrap-header">PC/Console Publishing — MG Milestones</div>
+          <table class="prize-table">
+            <thead>
+              <tr><th>단계</th><th>마일스톤 조건</th><th>지급액</th><th>누적 MG</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="step">STEP 1</td>
+                <td>퍼블리싱 계약 체결 완료</td>
+                <td class="amount">1,000만 원</td>
+                <td class="cumul">1,000만 원</td>
+              </tr>
+              <tr>
+                <td class="step">STEP 2</td>
+                <td>데모 버전 평가 통과 (내부 평가 기준 충족 시)</td>
+                <td class="amount">2,000만 원</td>
+                <td class="cumul">3,000만 원</td>
+              </tr>
+              <tr>
+                <td class="step">STEP 3</td>
+                <td>얼리 액세스(앞서 해보기) 런칭</td>
+                <td class="amount">3,000만 원</td>
+                <td class="cumul">6,000만 원</td>
+              </tr>
+              <tr>
+                <td class="step">STEP 4</td>
+                <td>글로벌 정식 런칭</td>
+                <td class="amount">4,000만 원</td>
+                <td class="cumul">1억 원</td>
+              </tr>
+              <tr>
+                <td class="step">STEP 5</td>
+                <td>콘솔 또는 모바일 추가 플랫폼 확장 런칭</td>
+                <td class="amount">1,000만 원</td>
+                <td class="cumul">1억 1,000만 원</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="article">
+        <div class="article-title"><span class="article-num">제17조</span>MG 지급 조건 및 공통 규정</div>
+        <ul class="clause-list num">
+          <li>각 단계의 MG는 해당 마일스톤 조건을 달성하고 주최 측의 검수 확인 후 지급됩니다.</li>
+          <li>마일스톤 KPI 미달성 시 해당 단계의 MG는 지급되지 않으며, 이전 단계에서 지급된 MG는 유지됩니다.</li>
+          <li>KPI 측정 기준, 측정 기간, 측정 방법 및 검수 주체는 퍼블리싱 계약서에 별도 규정됩니다.</li>
+          <li>마일스톤 검수 결과 합격 판정 후 x영업일 이내에 지급됩니다 [계약서 기준].</li>
+          <li>모바일과 PC/콘솔 플랫폼을 동시에 개발하는 경우, 각 플랫폼별 MG 트랙 적용 방식은 퍼블리싱 계약서에서 별도 협의합니다.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ── 제8장 ── -->
+    <section class="chapter" id="ch8">
+      <div class="chapter-header">
+        <span class="chapter-num">CHAPTER 08</span>
+        <h2 class="chapter-title">Special Prize — 성과 인센티브</h2>
+      </div>
+
+      <div class="info-box legal">
+        <strong>Special Prize의 법적 성격</strong>
+        Special Prize는 Publishing Prize(MG)와 완전히 별도로 지급되는 성과 인센티브(Performance Incentive)입니다. 수익 분배(Revenue Share)와도 별개로 지급되는 추가 보상으로, 컴투스홀딩스와의 퍼블리싱 계약이 유효하게 유지되는 기간 내에 아래에 명시된 성과 조건을 달성한 경우에 한해 지급됩니다. 계약 종료, 해지, 만료 이후에 달성된 성과에 대해서는 인센티브가 지급되지 않습니다.
+      </div>
+
+      <div class="article">
+        <div class="article-title"><span class="article-num">제18조</span>모바일 성과 인센티브</div>
+        <div class="prize-wrap">
+          <div class="prize-wrap-header">Mobile — Special Prize (Performance Incentive)</div>
+          <table class="prize-table">
+            <thead>
+              <tr><th>달성 조건</th><th>인센티브 지급액</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>글로벌 누적 다운로드 100만 회 달성</td>
+                <td class="amount">1억 원</td>
+              </tr>
+              <tr>
+                <td>글로벌 누적 다운로드 500만 회 달성</td>
+                <td class="amount">3억 원</td>
+              </tr>
+              <tr>
+                <td>글로벌 누적 다운로드 1,000만 회 달성</td>
+                <td class="amount">5억 원</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="article">
+        <div class="article-title"><span class="article-num">제19조</span>PC/콘솔 성과 인센티브 (스팀 기준)</div>
+        <div class="prize-wrap">
+          <div class="prize-wrap-header">PC/Console — Special Prize (Steam-based)</div>
+          <table class="prize-table">
+            <thead>
+              <tr><th>달성 조건</th><th>인센티브 지급액</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>스팀(Steam) 누적 다운로드 10만 회 달성</td>
+                <td class="amount">5,000만 원</td>
+              </tr>
+              <tr>
+                <td>스팀(Steam) 누적 다운로드 50만 회 달성</td>
+                <td class="amount">1억 원</td>
+              </tr>
+              <tr>
+                <td>스팀(Steam) 누적 다운로드 100만 회 달성</td>
+                <td class="amount">2억 5,000만 원</td>
+              </tr>
+              <tr>
+                <td>스팀(Steam) 누적 다운로드 300만 회 달성</td>
+                <td class="amount">5억 원</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="article">
+        <div class="article-title"><span class="article-num">제20조</span>Special Prize 공통 규정</div>
+        <ul class="clause-list num">
+          <li>Special Prize는 각 구간별 독립적으로 지급됩니다. 예를 들어 모바일 다운로드 500만 회 달성 시 100만 회 조건(1억 원)과 500만 회 조건(3억 원) 인센티브를 각각 수령합니다. (구간 누적 수령 가능)</li>
+          <li>다운로드 집계 기준은 앱스토어/구글 플레이 공식 집계 기준 유·무료 다운로드 총합으로 하며, 재설치는 포함하되 테스트/QA 계정 다운로드는 제외합니다.</li>
+          <li>스팀 다운로드 기준은 스팀(Steam) 공식 대시보드 집계 기준을 따릅니다.</li>
+          <li>인센티브 달성 확인 후 x영업일 이내에 지급합니다.</li>
+          <li>퍼블리싱 계약 종료, 해지 또는 만료 이후 달성분은 지급 대상에서 제외됩니다.</li>
+          <li>개발사의 귀책 사유로 계약이 해지된 경우 미지급 인센티브 지급 의무가 소멸될 수 있으며, 세부 사항은 퍼블리싱 계약서에 따릅니다.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ── 제9장 ── -->
+    <section class="chapter" id="ch9">
+      <div class="chapter-header">
+        <span class="chapter-num">CHAPTER 09</span>
+        <h2 class="chapter-title">주의 사항 및 운영 규정</h2>
+      </div>
+
+      <div class="article">
+        <div class="article-title"><span class="article-num">제21조</span>접수 관련 주의 사항</div>
+        <ul class="clause-list num">
+          <li>접수 마감 이후에는 어떠한 사유로도 자료 추가, 수정, 철회가 불가합니다. 접수 전 모든 제출 자료를 최종 확인하시기 바랍니다.</li>
+          <li>1차 합격 후 2차 접수(데모 빌드) 기한 내 미제출 시 자동 탈락 처리됩니다.</li>
+          <li>오디션 본선 진출 후 주최 측이 요청하는 사항들을 기한 내에 충족하지 못할 경우 자동 탈락 처리됩니다. (세부 요청 사항은 본선 진출 통보 시 개별 안내)</li>
+          <li>제출된 모든 자료에 허위 사실이 포함되거나 타인의 저작물이 무단으로 포함된 경우, 심사 과정 중 또는 선정 이후라도 선정이 취소되며 기지급된 금액의 전액 반환을 청구할 수 있습니다.</li>
+        </ul>
+      </div>
+
+      <div class="article">
+        <div class="article-title"><span class="article-num">제22조</span>선정 취소 및 계약 해지</div>
+        <ul class="clause-list num">
+          <li>최종 선정 통보 후 계약 체결 기한 내에 퍼블리싱 계약을 체결하지 않을 경우 선정이 취소됩니다. 이 경우 FCFS 순위에 따라 다음 팀에게 기회가 부여될 수 있습니다.</li>
+          <li>계약 체결 이후 개발사의 귀책 사유(개발 포기, 계약 위반, 허위 사실 기재 발각 등)로 인해 계약이 해지될 경우, 위약금 및 기지급 MG 반환 등은 퍼블리싱 계약서에 규정된 조건에 따릅니다.</li>
+          <li>계약 체결 이후 주최 측(컴투스홀딩스)의 사정으로 계약이 해지될 경우의 개발사 보호 조항은 퍼블리싱 계약서에 별도 명시됩니다.</li>
+        </ul>
+      </div>
+
+      <div class="article">
+        <div class="article-title"><span class="article-num">제23조</span>공모전 운영 규정</div>
+        <ul class="clause-list num">
+          <li>주최 측은 불가피한 사정(천재지변, 내부 사정 등)으로 공모전 일정을 변경하거나 공모전을 취소할 수 있으며, 변경 또는 취소 시 공식 웹사이트 및 공식 채널을 통해 사전 공지합니다.</li>
+          <li>심사 결과는 공식 발표 이전까지 어떠한 경로로도 외부에 공개하지 않는 것을 원칙으로 합니다.</li>
+          <li>본 요강에 명시되지 않은 사항의 최종 해석권은 컴투스홀딩스에 있으며, 관련 법령 및 문화체육관광부 게임 표준계약서 기준을 준수합니다.</li>
+          <li>주최 측은 본 공모전과 관련하여 참가자의 게임 콘텐츠를 홍보 목적으로 활용할 경우 해당 개발팀의 사전 동의를 구합니다.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ── 제10장 ── -->
+    <section class="chapter" id="ch10">
+      <div class="chapter-header">
+        <span class="chapter-num">CHAPTER 10</span>
+        <h2 class="chapter-title">지식재산권</h2>
+      </div>
+
+      <div class="article">
+        <div class="article-title"><span class="article-num">제24조</span>응모작의 저작권 귀속</div>
+        <ul class="clause-list num">
+          <li>출품된 게임의 저작권 및 모든 지식재산권은 이를 창작한 응모자(개발팀)에게 원시적으로 귀속됩니다.</li>
+          <li>주최 측은 제출 자료를 본 공모전 심사 목적으로만 사용하며, 최종 선정되지 않은 작품에 대해 어떠한 권리도 취득하지 않습니다.</li>
+          <li>공모전 참가(접수 완료) 행위 자체가 저작권 양도 또는 사용 허락에 해당하지 않습니다. 공정거래위원회 시정 조치(2014. 8.) 기준을 준수합니다.</li>
+        </ul>
+      </div>
+
+      <div class="article">
+        <div class="article-title"><span class="article-num">제25조</span>퍼블리싱 계약 체결 시 권리 관계</div>
+        <ul class="clause-list num">
+          <li>최종 선정 후 퍼블리싱 계약 체결 시, 계약서에 명시된 범위 내에서 퍼블리싱에 필요한 이용 허락(라이선스)이 컴투스홀딩스에 부여됩니다.</li>
+          <li>이는 저작권 양도가 아닌 독점적 또는 비독점적 사용권(라이선스) 허락 방식을 원칙으로 하며, 구체적 범위(지역, 플랫폼, 기간 등)는 퍼블리싱 계약서에서 확정됩니다.</li>
+          <li>계약 종료 시 개발팀은 자신의 게임에 대한 모든 권리를 회복합니다. (단, 계약 기간 중 개발된 파생 콘텐츠의 귀속 등 세부 사항은 계약서에 따름)</li>
+        </ul>
+      </div>
+
+      <div class="article">
+        <div class="article-title"><span class="article-num">제26조</span>제출 자료의 비밀 유지</div>
+        <ul class="clause-list num">
+          <li>주최 측은 참가자가 제출한 게임 소개서, 플레이 영상 등 심사용 자료에 대해 비밀을 유지하며, 심사 이외의 목적으로 사용하지 않습니다.</li>
+          <li>심사에 참여하는 내부 심사위원은 제출 자료에 대한 비밀유지 의무를 집니다.</li>
+          <li>심사 종료 후 선정되지 않은 팀의 제출 자료는 안전하게 폐기됩니다.</li>
+          <li>단, 오디션 본선 진출팀의 데모 빌드는 오디션 행사에서 일반 유저에게 공개될 수 있으며, 본선 진출팀은 이에 동의한 것으로 간주합니다.</li>
+        </ul>
+      </div>
+
+      <div class="article">
+        <div class="article-title"><span class="article-num">제27조</span>참가자의 저작권 보증</div>
+        <ul class="clause-list num">
+          <li>참가자는 제출하는 게임 및 관련 자료가 제3자의 저작권, 상표권, 특허권 등 지식재산권을 침해하지 않음을 보증합니다.</li>
+          <li>제3자의 지식재산권 침해로 인해 주최 측에 손해가 발생한 경우, 참가자는 이에 대한 책임을 집니다.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ── 제11장 ── -->
+    <section class="chapter" id="ch11">
+      <div class="chapter-header">
+        <span class="chapter-num">CHAPTER 11</span>
+        <h2 class="chapter-title">개인정보 처리 방침</h2>
+      </div>
+
+      <div class="article">
+        <div class="article-title"><span class="article-num">제28조</span>개인정보 수집·이용</div>
+        <table class="pp-table">
+          <tr>
+            <th>수집 항목</th>
+            <td>
+              <strong style="color:var(--text);font-weight:500;font-size:12px;">필수:</strong> 이름(팀명/대표자명), 이메일 주소, 연락처(전화번호), 소속(기업명 또는 팀명), 국적/거주 국가<br>
+              <strong style="color:var(--text);font-weight:500;font-size:12px;">자동수집:</strong> 접수 폼 제출 시각, 접속 IP 주소
+            </td>
+          </tr>
+          <tr>
+            <th>수집 목적</th>
+            <td>① 공모전 접수 처리 및 본인 확인<br>② 심사 결과 통보 (합격·탈락 이메일 발송)<br>③ 오디션 본선 운영 및 참가자 안내<br>④ 퍼블리싱 계약 체결 절차 진행<br>⑤ 수상·지급 관련 세무 처리 (제세공과금 원천징수)</td>
+          </tr>
+          <tr>
+            <th>보유 기간</th>
+            <td>
+              공모전 종료 후 3년<br>
+              퍼블리싱 계약 체결 건: 계약 종료 후 5년<br>
+              세무 관련 기록: 관련 세법에 따른 기간 (국세기본법 등)
+            </td>
+          </tr>
+          <tr>
+            <th>제3자 제공</th>
+            <td>원칙적으로 제3자에게 제공하지 않습니다.<br>예외: 법령에 의한 경우, 정보 주체의 별도 동의가 있는 경우</td>
+          </tr>
+          <tr>
+            <th>동의 거부 권리 및 불이익</th>
+            <td>개인정보 수집·이용에 동의를 거부할 권리가 있습니다.<br>단, 필수 항목 동의 거부 시 공모전 참가가 불가합니다.</td>
+          </tr>
+        </table>
+      </div>
+
+      <div class="article">
+        <div class="article-title"><span class="article-num">제29조</span>개인정보 처리 위탁</div>
+        <ul class="clause-list num">
+          <li>주최 측은 공모전 운영을 위해 아래 업무를 외부에 위탁할 수 있습니다. 수탁 업체는 위탁받은 업무 범위를 초과하여 개인정보를 이용하거나 제3자에게 제공할 수 없습니다.</li>
+        </ul>
+        <table class="pp-table" style="margin-top:10px;">
+          <tr>
+            <th>위탁 업무</th>
+            <th style="width:auto;border-right:none;">수탁 업체</th>
+          </tr>
+          <tr>
+            <td>온라인 접수 폼 운영 및 데이터 저장</td>
+            <td>[업체명 추후 명시]</td>
+          </tr>
+          <tr>
+            <td>심사 결과·합격 이메일 발송</td>
+            <td>[업체명 추후 명시]</td>
+          </tr>
+        </table>
+      </div>
+
+      <div class="article">
+        <div class="article-title"><span class="article-num">제30조</span>정보 주체의 권리</div>
+        <ul class="clause-list num">
+          <li>참가자는 언제든지 자신의 개인정보에 대한 열람, 정정, 삭제, 처리 정지를 요청할 수 있습니다.</li>
+          <li>요청은 공모전 공식 이메일([이메일 주소])을 통해 접수하며, 접수 후 10영업일 이내에 처리합니다.</li>
+          <li>개인정보 삭제 요청 시 공모전 참가 자격이 취소될 수 있습니다.</li>
+        </ul>
+      </div>
+
+      <div class="article">
+        <div class="article-title"><span class="article-num">제31조</span>개인정보 보호 책임자</div>
+        <ul class="clause-list">
+          <li><strong style="color:var(--text);font-weight:500;">책임 부서:</strong> 컴투스홀딩스 [담당 부서명]</li>
+          <li><strong style="color:var(--text);font-weight:500;">문의 이메일:</strong> [개인정보 담당 이메일]@com2us.com</li>
+          <li>개인정보 처리와 관련한 불만 또는 피해 구제를 원하시면 개인정보보호위원회(www.pipc.go.kr, 국번없이 182) 또는 한국인터넷진흥원 개인정보침해신고센터(privacy.kisa.or.kr, 국번없이 118)에 문의하실 수 있습니다.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ── 제12장 ── -->
+    <section class="chapter" id="ch12">
+      <div class="chapter-header">
+        <span class="chapter-num">CHAPTER 12</span>
+        <h2 class="chapter-title">문의 및 최종 고지</h2>
+      </div>
+
+      <div class="article">
+        <div class="article-title"><span class="article-num">제32조</span>공식 문의처</div>
+        <ul class="clause-list">
+          <li><strong style="color:var(--text);font-weight:500;">공모전 문의 이메일:</strong> [전용 이메일 주소]@com2us.com</li>
+          <li><strong style="color:var(--text);font-weight:500;">운영 시간:</strong> 평일 10:00 ~ 18:00 KST (공휴일 및 주말 제외)</li>
+          <li><strong style="color:var(--text);font-weight:500;">응답 기한:</strong> 문의 접수 후 영업일 3일 이내</li>
+          <li>전화 및 방문 문의는 접수하지 않습니다.</li>
+        </ul>
+      </div>
+
+      <div class="article">
+        <div class="article-title"><span class="article-num">제33조</span>준거법 및 분쟁 해결</div>
+        <ul class="clause-list num">
+          <li>본 요강과 관련하여 발생하는 모든 분쟁은 대한민국 법률을 준거법으로 합니다.</li>
+          <li>분쟁 해결을 위한 관할 법원은 컴투스홀딩스의 본사 소재지를 관할하는 법원으로 합니다.</li>
+          <li>퍼블리싱 계약 체결 이후의 분쟁은 본 요강이 아닌 퍼블리싱 계약서의 분쟁 해결 조항에 따릅니다.</li>
+        </ul>
+      </div>
+
+      <div class="article">
+        <div class="article-title"><span class="article-num">제34조</span>요강의 효력 및 최종 해석</div>
+        <ul class="clause-list num">
+          <li>본 요강은 공고일로부터 효력이 발생하며, 공모전 종료 및 모든 계약 체결 절차가 완료될 때까지 유효합니다.</li>
+          <li>본 요강의 일부 조항이 관련 법령에 위반되는 경우, 해당 조항만 무효로 처리하고 나머지 조항은 유효하게 유지됩니다.</li>
+          <li>본 요강에 명시되지 않은 사항의 최종 해석권은 컴투스홀딩스에 있으며, 해석에 이견이 있을 경우 한국 관련 법령 및 공정거래위원회 기준을 우선 참고합니다.</li>
+          <li>본 요강은 주최 측이 부득이한 경우 변경할 수 있으며, 변경 시 공식 채널을 통해 7일 이전에 공지합니다. 변경 공지 후 계속 참가하는 경우 변경된 요강에 동의한 것으로 간주합니다.</li>
+        </ul>
+      </div>
+
+      <div class="doc-footer">
+        <div class="doc-footer-text">
+          본 문서는 RATEL K-Indie Audition 공식 운영 규정입니다.<br>
+          발행: 컴투스홀딩스 주식회사 (RATEL) · 공고일: 2026. x. x. · 문서 버전: v2.0<br>
+          최종 수정일: 2026. x. x. · 문의: [이메일]@com2us.com
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+  const sections = document.querySelectorAll('.chapter');
+  const tocItems = document.querySelectorAll('.toc-item');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.id;
+        tocItems.forEach(item => {
+          item.classList.toggle('active', item.getAttribute('href') === '#' + id);
+        });
+      }
+    });
+  }, { rootMargin: '-20% 0px -70% 0px' });
+  sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
